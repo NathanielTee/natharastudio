@@ -1,4 +1,4 @@
-# REPOSITORY // NATHARA STUDIO
+# STUDIO // NATHARA STUDIO
 
 **Nathara Studio** — personal creative portfolio and digital archive by Nathara.
 
