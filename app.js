@@ -772,6 +772,12 @@
       quote:
         "I have personally seen and appreciated several works created by Nathaniel. His ideas and abilities in crafting various pieces are truly impressive, consistently producing stunning works both digitally and physically.",
     },
+    {
+      name: "Emmy",
+      role: "Digital Artist / Creative Collaborator",
+      quote:
+        "Nathaniel is an imaginative and detail-oriented artist whose creative process is often shaped by emotion and inspiration. His tendency to overthink reflects the care he puts into every piece, constantly exploring and refining his work to bring his ideas to life.",
+    },
   ];
 
   const COMMISSION_SERVICES = [
