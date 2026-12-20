@@ -4,7 +4,8 @@
 
 Sebuah ruang untuk mengumpulkan, mendokumentasikan, dan menampilkan berbagai bentuk karya visual dan literatur. Menggabungkan seni tradisional, eksplorasi digital, desain, dan tulisan dalam satu arsip kreatif yang terus berkembang.
 
-🔗 **Website:** https://nathanieltee.github.io/natharastudio/
+🔗 **Website:** [https://nathanieltee.github.io/natharastudio/](https://nathanieltee.github.io/natharastudio/)  
+📷 **Instagram:** [@natharastudio](https://www.instagram.com/natharastudio/)
 
 ---
 
