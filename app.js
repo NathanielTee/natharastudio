@@ -774,7 +774,7 @@
     },
     {
       name: "Emmy",
-      role: "Digital Artist / Creative Collaborator",
+      role: "Digital Artist",
       quote:
         "Nathaniel is an imaginative and detail-oriented artist whose creative process is often shaped by emotion and inspiration. His tendency to overthink reflects the care he puts into every piece, constantly exploring and refining his work to bring his ideas to life.",
     },
