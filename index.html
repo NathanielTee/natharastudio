@@ -13,12 +13,16 @@
     <link rel="canonical" href="https://nathanieltee.github.io/natharastudio/" />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#0b0b0d" />
+    <meta name="color-scheme" content="dark" />
 
     <!-- Open Graph: WhatsApp, Discord, Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Nathara Studio" />
     <meta property="og:title" content="STUDIO // NATHARA STUDIO — Portfolio &amp; Archive" />
-    <meta property="og:description" content="Nathara Studio — Multidisciplinary portfolio of Nathara across graphite portraiture, digital art, editorial design, and lyrical writing." />
+    <meta
+      property="og:description"
+      content="Nathara Studio — Multidisciplinary portfolio of Nathara across graphite portraiture, digital art, editorial design, and lyrical writing."
+    />
     <meta property="og:url" content="https://nathanieltee.github.io/natharastudio/" />
     <meta property="og:image" content="https://nathanieltee.github.io/natharastudio/og-image.webp" />
     <meta property="og:image:width" content="1200" />
@@ -29,10 +33,13 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="STUDIO // NATHARA STUDIO — Portfolio &amp; Archive" />
-    <meta name="twitter:description" content="Nathara Studio — Multidisciplinary portfolio of Nathara across graphite portraiture, digital art, editorial design, and lyrical writing." />
+    <meta
+      name="twitter:description"
+      content="Nathara Studio — Multidisciplinary portfolio of Nathara across graphite portraiture, digital art, editorial design, and lyrical writing."
+    />
     <meta name="twitter:image" content="https://nathanieltee.github.io/natharastudio/og-image.webp" />
 
-    <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans & JetBrains Mono (Matching Nathara Archive) -->
+    <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -41,8 +48,10 @@
     />
 
     <link rel="stylesheet" href="style.css" />
-    <link rel="icon" type="image/png" href="favicon.png" />
-    <link rel="apple-touch-icon" href="favicon.png" />
+
+    <!-- Favicon: file berada di folder images/ -->
+    <link rel="icon" type="image/png" href="images/favicon.png" />
+    <link rel="apple-touch-icon" href="images/favicon.png" />
   </head>
   <body>
     <!-- Atmospheric Ambient Field & Film Grain (Shared with Nathara Archive) -->
@@ -52,11 +61,7 @@
       <div class="ambient-orb orb-crimson"></div>
     </div>
     <div class="glass-atmosphere-veil" aria-hidden="true"></div>
-    <svg
-      class="noise-overlay"
-      aria-hidden="true"
-      xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg class="noise-overlay" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
       <filter id="cinema-grain-filter" x="0%" y="0%" width="100%" height="100%">
         <feTurbulence
           type="fractalNoise"
@@ -74,8 +79,24 @@
     <noscript>
       <main style="padding: 2rem; max-width: 720px; margin: 0 auto;">
         <h1>Nathara Studio</h1>
-        <p>Multidisciplinary portfolio of Nathara across graphite portraiture, digital art, editorial design, and lyrical writing.</p>
-        <p>Untuk membaca arsip tulisan, kunjungi <a href="https://nathanieltee.github.io/natharaarchive/">Nathara Archive</a>.</p>
+        <p>
+          Multidisciplinary portfolio of Nathara across graphite portraiture,
+          digital art, editorial design, and lyrical writing.
+        </p>
+        <h2>Selected Works</h2>
+        <ul>
+          <li>Spiderman — Traditional Art, 2026</li>
+          <li>Charles Leclerc — Traditional Art, 2025</li>
+          <li>Under the spotlight — Digital Art, 2026</li>
+          <li>SKETSA Hening — Writing, 2026</li>
+        </ul>
+        <p>
+          To read the literary series, visit
+          <a href="https://nathanieltee.github.io/natharaarchive/">Nathara Archive</a>.
+        </p>
+        <p>
+          <a href="https://www.instagram.com/natharastudio/">@natharastudio on Instagram</a>
+        </p>
       </main>
     </noscript>
 
@@ -104,6 +125,6 @@
       </svg>
     </button>
 
-    <script src="app.js"></script>
+    <script src="app.js" defer></script>
   </body>
 </html>
