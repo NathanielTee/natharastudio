@@ -458,6 +458,7 @@
       summary:
         "A class memory poster for SMA Negeri 3 Malang, combining group portraits, filmstrip framing, and pixel-art elements. A visual record of the people and moments that began the story.",
       externalUrl: null,
+      // CEK: link ini sama dengan GD-004 dan GD-005
       igUrl: "https://www.instagram.com/p/DU_RvflElVj/?img_index=1",
       featuredOnHome: false,
       medium: "",
@@ -479,6 +480,7 @@
       summary:
         "A warm-toned class poster documenting everyday memories through group portraits, sticker-like cutouts, and recurring visual emblems. A nostalgic snapshot of friendship and the moments in between.",
       externalUrl: null,
+      // CEK: link ini sama dengan GD-003 dan GD-005
       igUrl: "https://www.instagram.com/p/DU_RvflElVj/?img_index=1",
       featuredOnHome: false,
       medium: "",
@@ -498,8 +500,9 @@
       year: "2024",
       img: "images/poster-3.webp",
       summary:
-        "PA vintage-inspired editorial poster featuring group portraits, filmstrip details, and recurring lightning and wing motifs. The final chapter in a visual documentation of a class and its memories.",
+        "A vintage-inspired editorial poster featuring group portraits, filmstrip details, and recurring lightning and wing motifs. The final chapter in a visual documentation of a class and its memories.",
       externalUrl: null,
+      // CEK: link ini sama dengan GD-003 dan GD-004
       igUrl: "https://www.instagram.com/p/DU_RvflElVj/?img_index=1",
       featuredOnHome: false,
       medium: "",
@@ -1255,7 +1258,7 @@
                   03 // WORDS FROM OTHERS
                 </div>
                 <h2 id="reflections-heading" class="font-serif" style="font-size:clamp(2rem, 4vw, 38px);font-weight:600;margin:0;line-height:1.1;">
-                  A Few Reflections</span>
+                  A Few Reflections
                 </h2>
               </div>
 
@@ -1389,8 +1392,9 @@
                   <div style="display:flex;flex-direction:column;gap:1rem;font-size:15px;line-height:1.85;color:#d5d1dc;">
                     <p style="margin:0;">
                       I'm Nathara, an English Literature student and independent artist exploring different ways to work with images, language, and form. My practice moves between graphite drawing, digital experiments, visual design, and prose. I often begin with something small: a face, a detail, a phrase, or a passing thought, then follow it to see what it might become.
-
-Literature influences the way I approach visual work, while drawing and design continue to shape how I think about writing. Some projects remain independent studies; others grow into longer creative pieces, such as Serial SKETSA. Nathara Studio brings these different practices together, documenting the things I make, learn, and continue to explore.
+                    </p>
+                    <p style="margin:0;">
+                      Literature influences the way I approach visual work, while drawing and design continue to shape how I think about writing. Some projects remain independent studies; others grow into longer creative pieces, such as Serial SKETSA. Nathara Studio brings these different practices together, documenting the things I make, learn, and continue to explore.
                     </p>
                   </div>
                 </section>
@@ -1973,7 +1977,7 @@ Literature influences the way I approach visual work, while drawing and design c
   }
 
   // =======================================================================
-  // 9. PAGE 05: CONTACT
+  // 9. PAGE 05: CONTACT (merged into About)
   // =======================================================================
   function renderAboutPage() {
     const about = renderAboutPageBase().replace(/\s*<\/main>\s*$/, "");
@@ -2228,7 +2232,7 @@ Literature influences the way I approach visual work, while drawing and design c
         pageHtml = renderCommissionPage();
         break;
       case "contact":
-        pageHtml = renderContactPage();
+        pageHtml = renderAboutPage();
         break;
       case "home":
       default:
@@ -2474,29 +2478,14 @@ Literature influences the way I approach visual work, while drawing and design c
   document.addEventListener("input", (e) => {
     const form = e.target.closest("form");
     if (!form) return;
-    if (form.id === "commission-form") {
-      state.commissionForm[e.target.name] = e.target.value;
-    } else if (form.id === "contact-form") {
+    if (form.id === "contact-form") {
       state.contactForm[e.target.name] = e.target.value;
     }
   });
 
   document.addEventListener("submit", (e) => {
     const id = e.target && e.target.id;
-    if (id === "commission-form") {
-      e.preventDefault();
-      const f = state.commissionForm;
-      const body = [
-        "NATHARA STUDIO — COMMISSION INQUIRY",
-        `Name: ${f.name || "-"}`,
-        `Contact: ${f.email || "-"}`,
-        `Category: ${f.discipline}`,
-        `Timeline: ${f.timeline}`,
-        "",
-        `Brief: ${f.brief || "-"}`,
-      ].join("\n");
-      window.location.href = `mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent("Commission inquiry — " + f.discipline)}&body=${encodeURIComponent(body)}`;
-    } else if (id === "contact-form") {
+    if (id === "contact-form") {
       e.preventDefault();
       const f = state.contactForm;
       window.location.href = `mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent(f.subject || "General inquiry")}&body=${encodeURIComponent(`From: ${f.name} (${f.email})\n\n${f.message}`)}`;
@@ -2662,6 +2651,8 @@ Literature influences the way I approach visual work, while drawing and design c
   // Bootstrap
   applyRouteFromHash(window.location.hash);
   renderApp();
+
+  // Inquiry form (Commission page) — validation, then opens mailto
   document.addEventListener("submit", (e) => {
     if (!e.target || e.target.id !== "inquiry-form") return;
     e.preventDefault();
@@ -2699,7 +2690,7 @@ Literature influences the way I approach visual work, while drawing and design c
       encodeURIComponent(body);
   });
 
-  /* ===== Touch folders (after Nathara Archive, section 13): finger on folder = peek; tap = open via click ===== */
+  /* ===== Touch folders: finger on folder = peek; tap = open via click ===== */
   let touchCard = null,
     touchPt = null,
     touchRaf = false;
@@ -2828,7 +2819,6 @@ Literature influences the way I approach visual work, while drawing and design c
         }),
       { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
     );
-    let k = 0;
     document
       .querySelectorAll(
         ".work-card, .social-tile, .qa-item, .index-list-row, .subpage-header, .sh, .folder-card",
@@ -2840,25 +2830,19 @@ Literature influences the way I approach visual work, while drawing and design c
           ? "rv-fade"
           : "rv-lift";
         el.classList.add("rv-init", cls);
-        if (k++ % 4 === 0) {
-        } // stagger resets per row below
         el.style.setProperty(
           "--rv-d",
-          (el.compareDocumentPosition
-            ? Array.from(el.parentElement.children).indexOf(el) % 4
-            : 0) *
-            80 +
-            "ms",
+          (Array.from(el.parentElement.children).indexOf(el) % 4) * 80 + "ms",
         );
         io.observe(el);
       });
   }
-  {
-    const _render = renderApp;
-    renderApp = function () {
-      _render.apply(this, arguments);
-      initReveal();
-    };
+
+  // Wrap renderApp so the reveal observer is re-attached after each render
+  const _renderAppBase = renderApp;
+  function renderAppWithReveal() {
+    _renderAppBase();
+    initReveal();
   }
 
   /* Missing artwork file -> show the placeholder instead of a broken image */
