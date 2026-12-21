@@ -2256,6 +2256,7 @@
       window.scrollTo({ top: keepY, behavior: "instant" });
     }
     renderApp._last = state.activePage;
+    initReveal();
   }
 
   function closeWorkModal() {
@@ -2838,12 +2839,6 @@
       });
   }
 
-  // Wrap renderApp so the reveal observer is re-attached after each render
-  const _renderAppBase = renderApp;
-  function renderAppWithReveal() {
-    _renderAppBase();
-    initReveal();
-  }
 
   /* Missing artwork file -> show the placeholder instead of a broken image */
   document.addEventListener(
